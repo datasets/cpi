@@ -66,5 +66,57 @@
       "minRows": 9000
     }
   },
-  "status": "monitored"
+  "status": "monitored",
+  "views": [
+    {
+      "name": "cpi-large-economies",
+      "title": "Consumer prices in six large economies (2010 = 100)",
+      "resources": [
+        "cpi"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "indexof(['USA','GBR','JPN','DEU','CHN','IND'], datum['Country Code']) >= 0"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "CPI",
+            "type": "quantitative",
+            "axis": {
+              "title": "Index, 2010 = 100"
+            }
+          },
+          "color": {
+            "field": "Country",
+            "type": "nominal",
+            "title": null,
+            "legend": {
+              "orient": "bottom"
+            }
+          }
+        }
+      }
+    }
+  ]
 }
