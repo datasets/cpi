@@ -1,5 +1,5 @@
 {
-  "description": "Annual Consumer Price Index (CPI) for most countries in the world. Reference year is 2005.",
+  "description": "Annual consumer price index for countries and economies, measured against 2010 = 100. Source: World Bank World Development Indicators, using IMF International Financial Statistics.",
   "keywords": [
     "CPI",
     "World",
@@ -10,9 +10,9 @@
   "last_updated": "2026-11-11",
   "licenses": [
     {
-      "name": "ODC-PDDL-1.0",
-      "path": "http://opendatacommons.org/licenses/pddl/",
-      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
     }
   ],
   "name": "cpi",
@@ -22,7 +22,7 @@
       "schema": {
         "fields": [
           {
-            "name": "Country Name",
+            "name": "Country",
             "type": "string"
           },
           {
@@ -34,7 +34,7 @@
             "type": "year"
           },
           {
-            "description": "CPI (where 2005=100)",
+            "description": "Consumer price index (2010 = 100)",
             "name": "CPI",
             "type": "number"
           }
@@ -45,13 +45,13 @@
   ],
   "sources": [
     {
-      "name": "The World Bank",
-      "path": "http://data.worldbank.org/indicator/FP.CPI.TOTL",
-      "title": "The World Bank"
+      "name": "world-bank",
+      "title": "World Bank World Development Indicators \u2014 IMF International Financial Statistics",
+      "path": "https://data.worldbank.org/indicator/FP.CPI.TOTL"
     }
   ],
-  "title": "Annual Consumer Price Index (CPI)",
-  "version": "2.0.0",
+  "title": "Consumer Price Index by Country (2010 = 100)",
+  "version": "3.0.0",
   "collection": "economic-data",
   "upkeep": {
     "mode": "living",

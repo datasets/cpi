@@ -1,0 +1,8 @@
+{
+  "url": "https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL?downloadformat=csv",
+  "indicator": "FP.CPI.TOTL",
+  "source_updated": "2026-11-11",
+  "sha256": "f0d8ff37299a5d31033451d4fa52cba0db630e739737a94562a27243f9079a4f",
+  "license": "CC-BY-4.0",
+  "license_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL"
+}

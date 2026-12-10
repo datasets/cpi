@@ -43,6 +43,7 @@ jobs:
       run: |
         source venv/bin/activate
         python scripts/cpi2datapackage.py
+        python scripts/test_cpi.py
 
     - name: Configure Git
       run: |
@@ -57,7 +58,7 @@ jobs:
     - name: Commit and Push changes
       run: |
         git diff --quiet && echo "No changes to commit" || (
-          git add data datapackage.json &&
+          git add data archive datapackage.json &&
           git commit -m "${{ env.CI_COMMIT_MESSAGE }}" &&
           git push origin main
         )

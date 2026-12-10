@@ -1,26 +1,36 @@
 <a className="gh-badge" href="https://datahub.io/core/cpi"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Annual Consumer Price Index (CPI) for most countries in the world when it has been measured. The reference year is 2005 (meaning the value of CPI for all countries is 100 and all other CPI values are relative to that year).
+Annual consumer price index for countries and economies, measured against **2010 = 100**. An index of 150 means consumer prices are 50% higher than in 2010; it does not mean annual inflation is 150%.
 
 ## Data
 
-The data comes from [The World Bank](http://data.worldbank.org/indicator/FP.CPI.TOTL) and is collected from 1960 to 2011. There are some values missing from data so users of the data will have to *guess* what should be in the empty slots.
+[World Bank World Development Indicators, indicator FP.CPI.TOTL](https://data.worldbank.org/indicator/FP.CPI.TOTL), sourced from the IMF's International Financial Statistics database. The source covers 1960 onward, with coverage varying by economy. Only published observations are included; missing values are not estimated. World Bank regional aggregates are absent from this indicator's nonempty observations.
 
-The actual download happens via [The World Bank's API (with csv as the requested format)](https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv).
+`data/cpi.csv` contains `Country`, `Country Code`, `Year` and `CPI`. The source's country and economy names and codes are preserved. `archive/cpi-source.zip` preserves the most recently downloaded World Bank CSV bundle; `archive/source.json` records its URL, publication date and SHA-256 checksum. Monthly refreshes replace this archive; earlier versions remain in Git history.
 
 ## Preparation
 
-It is parsed via the script **cpi2datapackage.py**, located in scripts.
-
-```bash
-# Process cpi2datapackage.py
-python cpi2datapackage.py
+```sh
+python3 scripts/cpi2datapackage.py
+python3 scripts/test_cpi.py
 ```
 
-## Automation
-Up-to-date (auto-updates every month) cpi dataset could be found on the datahub.io:
-https://datahub.io/core/cpi
+To reproduce the committed data without a download:
 
-## License
+```sh
+python3 scripts/cpi2datapackage.py --source archive/cpi-source.zip
+```
 
-This Data Package is made available under the Public Domain Dedication and License v1.0 whose full text can be found at: http://www.opendatacommons.org/licenses/pddl/1.0/
+The monthly workflow runs regression checks and the shared DataPressr data gate before committing data, source archive and metadata to main.
+
+## Version 3 correction
+
+Version 3.0.0 repairs [issue #12](https://github.com/datasets/cpi/issues/12). Earlier releases downloaded `FP.CPI.TOTL.ZG`, annual inflation in percent, while labelling it as a CPI index. The repaired data uses `FP.CPI.TOTL`, an index with **2010 = 100**, replacing the erroneous values rather than rebasing them. For example, the US observation for 2010 changes from about 1.64 (annual inflation) to 100 (CPI index).
+
+The correction reduces observations from 11,547 to 9,284 because the index source has fewer nonempty economy/year observations than the inflation source. All 9,284 index observations are retained, across 192 economies and 1960–2025 in the source dated 11 November 2026. Column names remain unchanged; the schema now matches the existing `Country` column. Users needing annual inflation should use [the inflation indicator](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG).
+
+## License and attribution
+
+The processing code retains its existing GPL-3.0 license in `LICENSE`; the following terms apply to the data.
+
+Source data: World Bank World Development Indicators, using IMF International Financial Statistics, indicator FP.CPI.TOTL. The [indicator page](https://data.worldbank.org/indicator/FP.CPI.TOTL) declares **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. This package reshapes the source to one row per economy and year; it does not alter source values. Credit the World Bank and original provider and identify this reshaping when reusing the data. Version 3 corrects the previous PDDL metadata label to reflect the source's declared license.
