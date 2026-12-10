@@ -56,7 +56,15 @@
   "upkeep": {
     "mode": "living",
     "refresh": "monthly",
-    "workflow": ".github/workflows/actions.yml"
+    "workflow": ".github/workflows/actions.yml",
+    "gate": {
+      "key": [
+        "Country Code",
+        "Year"
+      ],
+      "dateField": "Year",
+      "minRows": 9000
+    }
   },
   "status": "monitored"
 }
