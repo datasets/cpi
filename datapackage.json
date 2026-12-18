@@ -1,5 +1,5 @@
 {
-  "description": "Annual consumer price index for countries and economies, measured against 2010 = 100. Source: World Bank World Development Indicators, using IMF International Financial Statistics.",
+  "description": "Since 2010 consumer prices have risen 133% in India, 53% in the UK, 44% in the United States (to 2024) and 18% in Japan. Annual consumer price index, 2010 = 100, for 192 economies from 1960, from the World Bank's World Development Indicators and IMF International Financial Statistics.",
   "keywords": [
     "CPI",
     "World",
@@ -46,7 +46,7 @@
   "sources": [
     {
       "name": "world-bank",
-      "title": "World Bank World Development Indicators \u2014 IMF International Financial Statistics",
+      "title": "World Bank World Development Indicators — IMF International Financial Statistics",
       "path": "https://data.worldbank.org/indicator/FP.CPI.TOTL"
     }
   ],

@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/cpi"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Annual consumer price index for countries and economies, measured against **2010 = 100**. An index of 150 means consumer prices are 50% higher than in 2010; it does not mean annual inflation is 150%.
+Since 2010 consumer prices have risen 133% in India, 53% in the UK, 44% in the United States (to 2024) and 18% in Japan. Annual consumer price index for countries and economies, measured against **2010 = 100**. An index of 150 means consumer prices are 50% higher than in 2010; it does not mean annual inflation is 150%.
 
 ## Data
 
