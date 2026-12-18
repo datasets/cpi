@@ -70,7 +70,7 @@
   "views": [
     {
       "name": "cpi-large-economies",
-      "title": "Consumer prices in six large economies (2010 = 100)",
+      "title": "Since 2010, consumer prices have risen 133% in India and 18% in Japan",
       "resources": [
         "cpi"
       ],
