@@ -46,7 +46,7 @@
   "sources": [
     {
       "name": "world-bank",
-      "title": "World Bank World Development Indicators — IMF International Financial Statistics",
+      "title": "World Bank World Development Indicators \u2014 IMF International Financial Statistics",
       "path": "https://data.worldbank.org/indicator/FP.CPI.TOTL"
     }
   ],
